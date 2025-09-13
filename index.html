@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disaster Management System</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Botpress Webchat -->
+  <script src="https://cdn.botpress.cloud/webchat/v3.2/inject.js" defer></script>
+  <script src="https://files.bpcontent.cloud/2025/09/13/13/20250913133059-J333R560.js" defer></script>
+
+  <!-- Weather Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.10/css/weather-icons.min.css">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- Navbar -->
+  <nav class="bg-blue-700 text-white shadow-md fixed w-full z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+      <h1 class="text-2xl font-bold">🌍 Disaster Management</h1>
+      <div class="space-x-6 hidden md:flex">
+        <a href="#home" class="hover:text-yellow-300">Home</a>
+        <a href="#weather" class="hover:text-yellow-300">Weather</a>
+        <a href="#disasters" class="hover:text-yellow-300">Disasters</a>
+        <a href="#iot" class="hover:text-yellow-300">IoT Sensors</a>
+        <a href="#contacts" class="hover:text-yellow-300">Emergency</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="bg-blue-700 text-white pt-28 pb-16 text-center">
+    <h2 class="text-4xl font-bold mb-4">Stay Safe, Stay Prepared</h2>
+    <p class="text-lg max-w-2xl mx-auto">
+      A smart disaster management system providing real-time weather updates, IoT-based early warnings,
+      past disaster insights, and emergency services to keep you and your community safe.
+    </p>
+    <a href="#weather" class="mt-6 inline-block px-6 py-3 bg-yellow-400 text-blue-900 rounded-lg shadow hover:bg-yellow-300">
+      Check Weather
+    </a>
+  </section>
+
+  <!-- Weather Forecast -->
+  <section id="weather" class="py-16 max-w-6xl mx-auto px-4">
+    <h3 class="text-3xl font-semibold text-center mb-10">🌤️ Real-Time Weather Forecast</h3>
+    <div class="flex justify-center mb-6">
+      <select id="stateSelect" class="px-4 py-2 rounded border shadow">
+        <option value="">-- Select a State --</option>
+        <option>Maharashtra</option>
+        <option>Kerala</option>
+        <option>Delhi</option>
+        <option>Uttar Pradesh</option>
+        <option>Tamil Nadu</option>
+      </select>
+      <button onclick="getWeather()" class="ml-3 px-5 py-2 bg-blue-600 text-white rounded shadow hover:bg-blue-700">Get Weather</button>
+    </div>
+    <div id="weatherResult" class="text-center text-lg"></div>
+  </section>
+
+  <!-- Disaster Insights -->
+  <section id="disasters" class="py-16 bg-gray-100">
+    <div class="max-w-6xl mx-auto px-4">
+      <h3 class="text-3xl font-semibold text-center mb-10">⚠️ Recent Disaster Insights</h3>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+          <h4 class="text-xl font-bold text-blue-600 mb-2">Floods</h4>
+          <p class="text-gray-600">India faces annual floods in states like Assam, Bihar, and Kerala. 
+            The 2022 Assam floods affected <b>5.5 million people</b> and caused damages worth over <b>₹10,000 crore</b>.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+          <h4 class="text-xl font-bold text-yellow-600 mb-2">Cyclones</h4>
+          <p class="text-gray-600">Cyclone Yaas (2021) and Cyclone Amphan (2020) hit Odisha and West Bengal. 
+            Amphan alone caused losses of nearly <b>$13 billion</b>, making it one of the costliest storms in South Asia.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+          <h4 class="text-xl font-bold text-red-600 mb-2">Heatwaves</h4>
+          <p class="text-gray-600">India recorded <b>280+ heatwave days</b> between 2015–2022. 
+            In 2022, Delhi touched <b>49°C</b>, disrupting agriculture, water supply, and health systems.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IoT Sensor Monitoring -->
+  <section id="iot" class="py-16 max-w-6xl mx-auto px-4">
+    <h3 class="text-3xl font-semibold text-center mb-10">📡 IoT Sensor Monitoring</h3>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-lg shadow">
+        <h4 class="text-xl font-bold text-red-600 mb-2">🔥 Fire Sensor</h4>
+        <p class="text-gray-600">Detects abnormal heat or fire in urban areas and forests. 
+          Alerts authorities within seconds for quick response.</p>
+        <p class="mt-2 text-green-600 font-semibold">Status: Normal</p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow">
+        <h4 class="text-xl font-bold text-blue-700 mb-2">🌊 Water Level Sensor</h4>
+        <p class="text-gray-600">Monitors rising water in rivers and dams to warn communities of flood risks.</p>
+        <p class="mt-2 text-green-600 font-semibold">Status: Normal</p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow">
+        <h4 class="text-xl font-bold text-yellow-600 mb-2">💨 Wind Sensor</h4>
+        <p class="text-gray-600">Tracks wind speed and direction to detect cyclones and storms early.</p>
+        <p class="mt-2 text-green-600 font-semibold">Status: Normal</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Emergency Contacts -->
+  <section id="contacts" class="py-16 bg-gray-100">
+    <div class="max-w-6xl mx-auto px-4">
+      <h3 class="text-3xl font-semibold text-center mb-10">📞 Emergency Contacts</h3>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h4 class="text-xl font-bold mb-2">🚑 Ambulance</h4>
+          <p class="text-gray-700">Dial <span class="font-semibold">108</span> for emergency ambulance service.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h4 class="text-xl font-bold mb-2">🚒 Fire Brigade</h4>
+          <p class="text-gray-700">Dial <span class="font-semibold">101</span> for fire emergencies.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h4 class="text-xl font-bold mb-2">👮 Police</h4>
+          <p class="text-gray-700">Dial <span class="font-semibold">100</span> for police assistance.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h4 class="text-xl font-bold mb-2">🛡️ NDRF (National Disaster Response Force)</h4>
+          <p class="text-gray-700">Helpline: <span class="font-semibold">011-24363260</span> (HQ, New Delhi).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-700 text-white text-center py-6 mt-10">
+    © 2025 Disaster Management System | Built with ❤️ for safer communities
+  </footer>
+
+  <!-- Weather Script -->
+  <script>
+    async function getWeather() {
+      const state = document.getElementById("stateSelect").value;
+      if (!state) {
+        document.getElementById("weatherResult").innerHTML = "⚠️ Please select a state.";
+        return;
+      }
+
+      const apiKey = "YOUR_OPENWEATHER_API_KEY"; // Replace with your OpenWeatherMap API key
+      const url = `https://api.openweathermap.org/data/2.5/weather?q=${state},IN&appid=${apiKey}&units=metric`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.cod !== 200) {
+          document.getElementById("weatherResult").innerHTML = "❌ Could not fetch weather.";
+          return;
+        }
+        document.getElementById("weatherResult").innerHTML = `
+          <div class="bg-white p-6 rounded-lg shadow-md inline-block">
+            <h4 class="text-2xl font-bold">${data.name}, India</h4>
+            <p class="text-xl"><i class="wi wi-day-sunny"></i> ${data.weather[0].description}</p>
+            <p>🌡️ Temp: <b>${data.main.temp}°C</b></p>
+            <p>💨 Wind: ${data.wind.speed} m/s</p>
+            <p>🌫️ Humidity: ${data.main.humidity}%</p>
+          </div>
+        `;
+      } catch (err) {
+        document.getElementById("weatherResult").innerHTML = "❌ Error fetching data.";
+      }
+    }
+  </script>
+
+</body>
+</html>
